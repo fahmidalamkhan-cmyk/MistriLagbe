@@ -1,1 +1,11 @@
-// Config: MongoDB database connection using Mongoose
+const mongoose = require('mongoose');
+
+
+const connectDB=async() =>
+    { mongoose.connect(process.env.MONGO_URI) 
+        .then(() => {console.log('✅ MongoDB Connected!')})
+        .catch((err)=> {console.log('❌ Error:', err)} )
+    }
+
+
+module.exports = connectDB;
