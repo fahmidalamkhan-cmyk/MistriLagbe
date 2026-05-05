@@ -7,8 +7,7 @@ const UserSchema = new mongoose.Schema({
     },
     email: {
         type: String,
-        required: true,
-        unique: true
+        required: true
     },
     password: {
         type: String,
@@ -17,10 +16,6 @@ const UserSchema = new mongoose.Schema({
     role: {
         type: String,
         enum: ['customer', 'contractor', 'worker', 'admin']
-    },
-    isBlocked: {
-        type: Boolean,
-        default: false
     },
     createdAt: {
         type: Date,
