@@ -1,8 +1,25 @@
-import React from 'react';
+import { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 function Navbar() {
-    // Check if user is logged in
-    const token = localStorage.getItem('token');
+    const [token, setToken] = useState(localStorage.getItem('token'))
+    const navigate = useNavigate()
+    const location = useLocation()
+
+    // Re-read token on every route change (covers post-login and post-logout)
+    useEffect(() => {
+        setToken(localStorage.getItem('token'))
+    }, [location])
+
+    const handleLogout = () => {
+        localStorage.removeItem('token')
+        localStorage.removeItem('userId')
+        localStorage.removeItem('role')
+        localStorage.removeItem('workerId')
+        localStorage.removeItem('contractorId')
+        setToken(null)
+        navigate('/')
+    }
 
     return (
         <nav className="navbar navbar-expand-lg bg-body-tertiary">
@@ -16,12 +33,10 @@ function Navbar() {
                         <li className="nav-item">
                             <a className="nav-link active" href="/">Home</a>
                         </li>
-                        
                         <li className="nav-item">
                             <a className="nav-link" href="/">About us</a>
                         </li>
 
-                        {/* Show these if NOT logged in */}
                         {!token && (
                             <>
                                 <li className="nav-item">
@@ -33,17 +48,18 @@ function Navbar() {
                             </>
                         )}
 
-                        {/* Show these if logged in */}
                         {token && (
                             <>
                                 <li className="nav-item">
                                     <a className="nav-link" href="/dashboard">Dashboard</a>
                                 </li>
                                 <li className="nav-item">
-                                    <a className="nav-link" href="/" 
-                                        onClick={() => localStorage.removeItem('token')}>
+                                    <button
+                                        className="nav-link btn btn-link p-0"
+                                        style={{ textDecoration: 'none' }}
+                                        onClick={handleLogout}>
                                         Logout
-                                    </a>
+                                    </button>
                                 </li>
                             </>
                         )}
