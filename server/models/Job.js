@@ -23,12 +23,45 @@ const JobSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['open', 'ongoing', 'closed'],
+        enum: ['open', 'accepted', 'ongoing', 'completed', 'declined', 'closed'],
         default: 'open'
     },
     postedBy: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
+    },
+    assignedWorker: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Worker',
+        default: null
+    },
+    applicants: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Worker'
+        }
+    ],
+    startDate: {
+        type: Date,
+        default: null
+    },
+    workDone: {
+        type: Boolean,
+        default: false
+    },
+    paymentDone: {
+        type: Boolean,
+        default: false
+    },
+    reviewId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Review',
+        default: null
+    },
+    complaintId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Complaint',
+        default: null
     },
     createdAt: {
         type: Date,
