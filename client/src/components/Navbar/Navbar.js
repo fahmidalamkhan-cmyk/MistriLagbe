@@ -17,48 +17,73 @@ function Navbar() {
         localStorage.removeItem('role')
         localStorage.removeItem('workerId')
         localStorage.removeItem('contractorId')
+        localStorage.removeItem('userName')
         setToken(null)
         navigate('/')
     }
 
+    const navLink = (path, label) => {
+        const isActive = location.pathname === path
+        return (
+            <li className="nav-item">
+                <a href={path} style={{
+                    fontWeight: '700',
+                    color: isActive ? '#0d6efd' : '#333',
+                    textDecoration: 'none',
+                    padding: '8px 12px',
+                    display: 'inline-block'
+                }}>{label}</a>
+            </li>
+        )
+    }
+
     return (
-        <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#c8a2c8' }}>
+        <nav className="navbar navbar-expand-lg" style={{ backgroundColor: '#fff', borderBottom: '1px solid #e8e8e8' }}>
             <div className="container-fluid">
-                <a className="navbar-brand fw-bold" href="/">MistriLagbe</a>
+                <a className="navbar-brand fw-bold d-flex align-items-center gap-2" href="/">
+                    <div style={{
+                        width: '36px', height: '36px', backgroundColor: '#0d6efd',
+                        borderRadius: '8px', display: 'flex', alignItems: 'center',
+                        justifyContent: 'center', color: '#fff', fontWeight: '800',
+                        fontSize: '1.1rem', flexShrink: 0
+                    }}>M</div>
+                    <span style={{ fontWeight: '700', fontSize: '1.1rem', color: '#222' }}>MistriLagbe</span>
+                </a>
                 <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span className="navbar-toggler-icon"></span>
                 </button>
                 <div className="collapse navbar-collapse" id="navbarSupportedContent">
                     {/* Left side links */}
                     <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li className="nav-item">
-                            <a className="nav-link" href="/">Home</a>
-                        </li>
-                        <li className="nav-item">
-                            <a className="nav-link" href="/">About us</a>
-                        </li>
+                        {navLink('/', 'Home')}
+                        {navLink('/about', 'About us')}
+                        {token && navLink('/dashboard', 'Dashboard')}
+                    </ul>
 
+                    {/* Right side buttons */}
+                    <ul className="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-2">
                         {!token && (
                             <>
                                 <li className="nav-item">
-                                    <a className="nav-link" href="/login">Login</a>
+                                    <a
+                                        href="/login"
+                                        className="btn btn-sm"
+                                        style={{ backgroundColor: 'white', color: '#0d6efd', border: '1px solid #0d6efd' }}>
+                                        Login
+                                    </a>
                                 </li>
                                 <li className="nav-item">
-                                    <a className="nav-link" href="/register">Register</a>
+                                    <a
+                                        href="/register"
+                                        className="btn btn-primary btn-sm"
+                                        style={{ color: 'white' }}>
+                                        Sign Up
+                                    </a>
                                 </li>
                             </>
                         )}
 
                         {token && (
-                            <li className="nav-item">
-                                <a className="nav-link" href="/dashboard">Dashboard</a>
-                            </li>
-                        )}
-                    </ul>
-
-                    {/* Right side: Logout button */}
-                    {token && (
-                        <ul className="navbar-nav ms-auto mb-2 mb-lg-0">
                             <li className="nav-item">
                                 <button
                                     className="btn btn-primary btn-sm"
@@ -66,8 +91,8 @@ function Navbar() {
                                     Logout
                                 </button>
                             </li>
-                        </ul>
-                    )}
+                        )}
+                    </ul>
                 </div>
             </div>
         </nav>
