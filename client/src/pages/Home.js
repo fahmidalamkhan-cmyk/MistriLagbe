@@ -57,47 +57,51 @@ function Home() {
                                     className="form-control"
                                     style={{ maxWidth: '200px' }}
                                     placeholder="What service do you need?"
-                                    readOnly
                                 />
                                 <input
                                     className="form-control"
                                     style={{ maxWidth: '160px' }}
                                     placeholder="📍 Your Location"
-                                    readOnly
                                 />
-                                <button className="btn btn-primary px-4">Search</button>
+                                <button
+                                    className="btn btn-primary px-4"
+                                    onClick={() => navigate('/register')}>
+                                    Search
+                                </button>
                             </div>
 
                             {/* CTA buttons */}
                             <div className="d-flex gap-3 flex-wrap">
-                                <button
-                                    className="btn btn-primary d-flex align-items-center gap-2 px-4 py-2"
-                                    onClick={() => navigate('/register')}>
-                                    <span style={{ fontSize: '1.2rem' }}>👤</span>
-                                    <div className="text-start">
-                                        <div className="fw-bold">Hire a Worker</div>
-                                        <div style={{ fontSize: '0.75rem' }}>Post a job</div>
-                                    </div>
-                                </button>
-                                <button
-                                    className="btn btn-success d-flex align-items-center gap-2 px-4 py-2"
-                                    onClick={() => navigate('/register')}>
-                                    <span style={{ fontSize: '1.2rem' }}>💼</span>
-                                    <div className="text-start">
-                                        <div className="fw-bold">Find Jobs</div>
-                                        <div style={{ fontSize: '0.75rem' }}>Browse jobs</div>
-                                    </div>
-                                </button>
-                                <button
-                                    className="btn d-flex align-items-center gap-2 px-4 py-2"
-                                    style={{ backgroundColor: '#6f42c1', color: '#fff' }}
-                                    onClick={() => navigate('/register')}>
-                                    <span style={{ fontSize: '1.2rem' }}>👷</span>
-                                    <div className="text-start">
-                                        <div className="fw-bold">Join as Contractor</div>
-                                        <div style={{ fontSize: '0.75rem' }}>Manage projects</div>
-                                    </div>
-                                </button>
+                                {[
+                                    {
+                                        bg: '#3d5afe', title: 'Hire a Worker', sub: 'Post a job',
+                                        svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                                    },
+                                    {
+                                        bg: '#2e7d32', title: 'Find Jobs', sub: 'Browse jobs',
+                                        svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/><circle cx="19" cy="19" r="3" fill="none" stroke="white" strokeWidth="1.5"/><line x1="21.2" y1="21.2" x2="23" y2="23" stroke="white" strokeWidth="1.5" strokeLinecap="round"/></svg>
+                                    },
+                                    {
+                                        bg: '#6f42c1', title: 'Join as Contractor', sub: 'Manage projects',
+                                        svg: <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                                    },
+                                ].map(btn => (
+                                    <button
+                                        key={btn.title}
+                                        onClick={() => navigate('/register')}
+                                        style={{
+                                            backgroundColor: btn.bg, color: '#fff', border: 'none',
+                                            borderRadius: '14px', padding: '14px 22px',
+                                            display: 'flex', alignItems: 'center', gap: '12px',
+                                            cursor: 'pointer', minWidth: '160px'
+                                        }}>
+                                        {btn.svg}
+                                        <div className="text-start">
+                                            <div style={{ fontWeight: '700', fontSize: '0.95rem' }}>{btn.title}</div>
+                                            <div style={{ fontSize: '0.75rem', opacity: 0.85 }}>{btn.sub}</div>
+                                        </div>
+                                    </button>
+                                ))}
                             </div>
                         </div>
 
