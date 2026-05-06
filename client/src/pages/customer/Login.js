@@ -17,6 +17,7 @@ function Login() {
             localStorage.setItem('token', response.data.token)
             localStorage.setItem('userId', response.data.user._id)
             localStorage.setItem('role', response.data.user.role)
+            localStorage.setItem('userName', response.data.user.name)
 
             if (response.data.workerId) {
                 localStorage.setItem('workerId', response.data.workerId)
